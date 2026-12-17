@@ -48,6 +48,19 @@
             max-height: calc(100vh - 170px) !important;
         }
 
+        #window-about {
+            width: 90%;
+            max-width: 56rem;
+        }
+        #window-projects {
+            width: 90%;
+            max-width: 48rem;
+        }
+        #window-contact {
+            width: 90%;
+            max-width: 32rem;
+        }
+
         .title-bar {
             cursor: grab;
         }
@@ -81,7 +94,7 @@
                 top: 90px !important;
                 left: 16px !important;
                 width: calc(100% - 32px) !important;
-                transform: none !important;
+                max-width: none !important;
             }
             .window-content {
                 max-height: calc(100vh - 160px) !important;
@@ -110,7 +123,7 @@
     <main id="desktop" class="absolute inset-0 w-full h-full overflow-hidden pt-32">
 
         <!-- About Me Window -->
-        <div id="window-about" class="os-window hidden-window w-[90%] max-w-4xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-40" style="top: 120px; left: 50%; transform: translateX(-50%);">
+        <div id="window-about" data-anchor-x="0.5" data-anchor-top="120" class="os-window hidden-window w-[90%] max-w-4xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-40" style="top: 120px;">
             <!-- macOS Style Title Bar -->
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
@@ -160,7 +173,7 @@
         </div>
 
         <!-- Projects Window -->
-        <div id="window-projects" class="os-window hidden-window w-[90%] max-w-3xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-30" style="top: 160px; left: 55%; transform: translateX(-50%);">
+        <div id="window-projects" data-anchor-x="0.55" data-anchor-top="160" class="os-window hidden-window w-[90%] max-w-3xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-30" style="top: 160px;">
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
                     <button type="button" class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors" aria-label="Close window"></button>
@@ -245,7 +258,7 @@
         </div>
 
         <!-- Contact Window -->
-        <div id="window-contact" class="os-window hidden-window w-[90%] max-w-lg bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-10" style="top: 240px; left: 60%; transform: translateX(-50%);">
+        <div id="window-contact" data-anchor-x="0.6" data-anchor-top="240" class="os-window hidden-window w-[90%] max-w-lg bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-10" style="top: 240px;">
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
                     <button type="button" class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors" aria-label="Close window"></button>
@@ -311,6 +324,43 @@
             const navLinks = document.querySelectorAll('.nav-link');
             const windows = Array.from(document.querySelectorAll('.os-window'));
 
+            function positionWindow(win) {
+                if (!win || window.innerWidth <= 640 || win.classList.contains('maximized-window')) return;
+                const anchorX = parseFloat(win.dataset.anchorX || '0.5');
+                const anchorTop = parseFloat(win.dataset.anchorTop || '120');
+                const width = win.offsetWidth;
+                const minLeft = 16;
+                const maxLeft = Math.max(minLeft, window.innerWidth - width - 16);
+                const idealLeft = Math.round(window.innerWidth * anchorX - width / 2);
+                const maxTop = Math.max(84, window.innerHeight - 80);
+
+                win.style.left = `${Math.min(maxLeft, Math.max(minLeft, idealLeft))}px`;
+                win.style.top = `${Math.min(maxTop, Math.max(84, anchorTop))}px`;
+            }
+
+            function clampWindow(win) {
+                if (!win || window.innerWidth <= 640 || win.classList.contains('maximized-window')) return;
+                const width = win.offsetWidth;
+                const currentLeft = parseFloat(window.getComputedStyle(win).left) || 0;
+                const currentTop = parseFloat(window.getComputedStyle(win).top) || 84;
+                const minLeft = -(width - 120);
+                const maxLeft = window.innerWidth - 120;
+                const maxTop = window.innerHeight - 60;
+
+                win.style.left = `${Math.min(maxLeft, Math.max(minLeft, currentLeft))}px`;
+                win.style.top = `${Math.min(maxTop, Math.max(84, currentTop))}px`;
+            }
+
+            function syncWindowPositions() {
+                windows.forEach(win => {
+                    if (win.dataset.dragged === 'true') {
+                        clampWindow(win);
+                    } else {
+                        positionWindow(win);
+                    }
+                });
+            }
+
             function setActiveNav(winId) {
                 navLinks.forEach(link => {
                     link.classList.toggle('active-nav', link.getAttribute('data-window') === winId);
@@ -336,6 +386,9 @@
             function openWindow(id) {
                 const win = document.getElementById(id);
                 if (!win) return;
+                if (win.classList.contains('hidden-window') && win.dataset.dragged !== 'true') {
+                    positionWindow(win);
+                }
                 win.classList.remove('hidden-window');
                 focusWindow(win);
             }
@@ -391,6 +444,10 @@
                 }
             });
 
+            // Keep windows positioned cleanly across viewport resizes
+            window.addEventListener('resize', syncWindowPositions);
+            window.addEventListener('load', syncWindowPositions);
+
             // Dragging Logic with viewport clamping
             document.querySelectorAll('.title-bar').forEach(bar => {
                 let isDragging = false;
@@ -404,14 +461,6 @@
 
                     isDragging = true;
                     focusWindow(win);
-
-                    // Standardize position (remove CSS transform centering so it drags smoothly)
-                    if (win.style.transform && win.style.transform.includes('translateX')) {
-                        const rect = win.getBoundingClientRect();
-                        win.style.transform = 'none';
-                        win.style.left = `${rect.left}px`;
-                        win.style.top = `${rect.top}px`;
-                    }
 
                     const point = e.type.includes('touch') ? e.touches[0] : e;
                     startX = point.clientX;
@@ -433,16 +482,21 @@
                     }
 
                     const point = e.type.includes('touch') ? e.touches[0] : e;
-                    const win = bar.closest('.os-window');
-                    const rect = win.getBoundingClientRect();
+                    const dx = point.clientX - startX;
+                    const dy = point.clientY - startY;
+                    if (dx === 0 && dy === 0) return;
 
-                    const minLeft = -(rect.width - 120);
+                    const win = bar.closest('.os-window');
+                    win.dataset.dragged = 'true';
+                    const width = win.offsetWidth;
+
+                    const minLeft = -(width - 120);
                     const maxLeft = window.innerWidth - 120;
                     const minTop = 84;
                     const maxTop = window.innerHeight - 60;
 
-                    const nextLeft = Math.min(maxLeft, Math.max(minLeft, initialLeft + (point.clientX - startX)));
-                    const nextTop = Math.min(maxTop, Math.max(minTop, initialTop + (point.clientY - startY)));
+                    const nextLeft = Math.min(maxLeft, Math.max(minLeft, initialLeft + dx));
+                    const nextTop = Math.min(maxTop, Math.max(minTop, initialTop + dy));
 
                     win.style.left = `${nextLeft}px`;
                     win.style.top = `${nextTop}px`;
@@ -460,7 +514,8 @@
                 bar.addEventListener('touchstart', dragStart, { passive: false });
             });
 
-            // Initialize by opening the About Me window
+            // Initialize positions and open the About Me window
+            syncWindowPositions();
             openWindow('window-about');
         });
     </script>
