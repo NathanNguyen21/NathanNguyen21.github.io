@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Blank Canvas</title>
+    <title>Dang Nguyen | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -13,7 +13,7 @@
             color: #f8fafc; /* Slate 50 */
             overflow: hidden; /* Prevent page scrolling, act like a desktop */
         }
-        
+
         /* Glowing effect for the active navigation tab */
         .active-nav {
             color: #60a5fa !important;
@@ -36,22 +36,34 @@
             transform: scale(0.95);
         }
 
+        .os-window.maximized-window {
+            top: 96px !important;
+            left: 24px !important;
+            width: calc(100% - 48px) !important;
+            max-width: none !important;
+            transform: none !important;
+        }
+
+        .os-window.maximized-window .window-content {
+            max-height: calc(100vh - 170px) !important;
+        }
+
         .title-bar {
             cursor: grab;
         }
         .title-bar:active {
             cursor: grabbing;
         }
-        
+
         /* Custom Scrollbar for Window Content */
         .window-content::-webkit-scrollbar {
             width: 8px;
         }
         .window-content::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5); 
+            background: rgba(15, 23, 42, 0.5);
         }
         .window-content::-webkit-scrollbar-thumb {
-            background: rgba(71, 85, 105, 0.8); 
+            background: rgba(71, 85, 105, 0.8);
             border-radius: 4px;
         }
 
@@ -88,34 +100,34 @@
     <!-- Top Navigation Bar (Acts like a Dock/Taskbar) -->
     <header class="fixed top-8 z-[100] w-full flex justify-center px-4 pointer-events-none">
         <nav class="pointer-events-auto bg-slate-800/80 backdrop-blur-md px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-lg shadow-black/20 border border-slate-700 w-full max-w-2xl flex justify-start sm:justify-center gap-6 sm:space-x-12 overflow-x-auto no-scrollbar">
-            <a href="#" data-window="window-about" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors active-nav whitespace-nowrap shrink-0">About Me</a>
-            <a href="#" data-window="window-projects" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Projects</a>
-            <a href="#" data-window="window-contact" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Contact</a>
+            <a href="#about" data-window="window-about" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors active-nav whitespace-nowrap shrink-0">About Me</a>
+            <a href="#projects" data-window="window-projects" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Projects</a>
+            <a href="#contact" data-window="window-contact" class="nav-link text-sm font-medium text-slate-300 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">Contact</a>
         </nav>
     </header>
 
     <!-- Desktop Area (Contains all windows) -->
     <main id="desktop" class="absolute inset-0 w-full h-full overflow-hidden pt-32">
-        
+
         <!-- About Me Window -->
         <div id="window-about" class="os-window hidden-window w-[90%] max-w-4xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-40" style="top: 120px; left: 50%; transform: translateX(-50%);">
             <!-- macOS Style Title Bar -->
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
-                    <button class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors"></button>
-                    <button class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors"></button>
-                    <button class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors"></button>
+                    <button type="button" class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors" aria-label="Close window"></button>
+                    <button type="button" class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors" aria-label="Minimize window"></button>
+                    <button type="button" class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors" aria-label="Maximize window"></button>
                 </div>
                 <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide">About Me — guest@portfolio</div>
             </div>
-            
+
             <!-- Window Content -->
             <div class="window-content p-5 sm:p-8 max-h-[65vh] overflow-y-auto">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                     <!-- Left: Text Content -->
                     <div class="space-y-6 text-left">
                         <div class="inline-block px-3 py-1 rounded-full bg-blue-900/30 border border-blue-500/30 text-blue-400 text-xs font-semibold tracking-wide uppercase">
-                            Cybersecurity & Computer Science
+                            Cybersecurity &amp; Computer Science
                         </div>
                         <h1 class="text-3xl sm:text-4xl font-semibold text-slate-100 tracking-tight leading-tight">
                             Hi, you are looking at <span class="text-blue-400">Dang Nguyen's</span> website.
@@ -123,7 +135,7 @@
                         <p class="text-base text-slate-400 leading-relaxed">
                             I am a Computer Science professional aspiring to specialize in network-level defenses and threat analysis. My passion for technology drove me to pursue this field. I am driven by a deep curiosity to understand how things work behind the scenes, whether it's an application, a website, a server, or the underlying network infrastructure.
                         </p>
-                        
+
                         <!-- Skill Tags -->
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1 text-xs bg-slate-800 border border-slate-700 text-slate-300 rounded-md">Python</span>
@@ -141,50 +153,50 @@
                     <!-- Right: Profile Picture -->
                     <div class="w-full relative group flex justify-center md:justify-end">
                         <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200 w-3/4 h-3/4 m-auto md:mr-0 md:ml-auto"></div>
-                        <img src="/Document/IMG_2963.png" alt="Profile Picture" class="relative rounded-2xl shadow-2xl border border-slate-700 object-cover max-w-[280px] w-full aspect-square z-10">
+                        <img src="Document/IMG_2963.png" alt="Dang Nguyen profile portrait" class="relative rounded-2xl shadow-2xl border border-slate-700 object-cover max-w-[280px] w-full aspect-square z-10">
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Placeholder Projects Window -->
+        <!-- Projects Window -->
         <div id="window-projects" class="os-window hidden-window w-[90%] max-w-3xl bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-30" style="top: 160px; left: 55%; transform: translateX(-50%);">
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
-                    <button class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400"></button>
-                    <button class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400"></button>
-                    <button class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400"></button>
+                    <button type="button" class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors" aria-label="Close window"></button>
+                    <button type="button" class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors" aria-label="Minimize window"></button>
+                    <button type="button" class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors" aria-label="Maximize window"></button>
                 </div>
                 <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide">Projects — /home/guest/projects</div>
             </div>
             <div class="window-content p-5 sm:p-8 max-h-[60vh] overflow-y-auto space-y-6">
-                
+
                 <!-- Flower Shop Project Card -->
                 <div class="bg-slate-800/40 rounded-xl border border-slate-700 p-6 hover:border-blue-500/50 transition-colors">
                     <div class="flex items-center space-x-4 mb-4">
                         <div class="w-12 h-12 rounded-lg bg-blue-900/30 flex items-center justify-center text-blue-400 border border-blue-500/30 shrink-0">
                             <!-- Database/Security Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
                         </div>
                         <div>
-                            <a href="/html/flower_homepage.html" class="group/link inline-flex items-center gap-2 hover:underline decoration-blue-400 underline-offset-4">
-                                <h3 class="text-xl font-semibold text-slate-200 group-hover/link:text-blue-400 transition-colors">Flower Shop DBMS & App</h3>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 group-hover/link:text-blue-400 transition-colors">
+                            <a href="html/flower_homepage.html" class="group/link inline-flex items-center gap-2 hover:underline decoration-blue-400 underline-offset-4">
+                                <h3 class="text-xl font-semibold text-slate-200 group-hover/link:text-blue-400 transition-colors">Flower Shop DBMS &amp; App</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500 group-hover/link:text-blue-400 transition-colors" aria-hidden="true">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
                                 </svg>
                             </a>
                             <p class="text-sm text-blue-400">Team Project (5 Members)</p>
                         </div>
                     </div>
-                    
+
                     <ul class="text-slate-400 text-sm leading-relaxed mb-4 list-disc list-outside ml-4 space-y-2 marker:text-blue-500">
                         <li>Collaborated in a team of 5 to develop a comprehensive retail flower shop platform.</li>
                         <li>Implemented user authentication endpoints, enabling secure customer registration and login functionality.</li>
                     </ul>
-                    
+
                     <p class="text-slate-500 text-xs italic mb-5">
                         (Note: The live database interactions cannot be demonstrated here, as this portfolio is hosted as a static site via GitHub Pages.)
                     </p>
@@ -192,7 +204,7 @@
                     <div class="flex flex-wrap gap-2">
                         <span class="px-2 py-1 text-xs bg-slate-900 border border-slate-700 text-slate-300 rounded">Python</span>
                         <span class="px-2 py-1 text-xs bg-slate-900 border border-slate-700 text-slate-300 rounded">MySQL</span>
-                        <span class="px-2 py-1 text-xs bg-slate-900 border border-slate-700 text-slate-300 rounded">Auth & Security</span>
+                        <span class="px-2 py-1 text-xs bg-slate-900 border border-slate-700 text-slate-300 rounded">Auth &amp; Security</span>
                         <span class="px-2 py-1 text-xs bg-slate-900 border border-slate-700 text-slate-300 rounded">API Endpoints</span>
                     </div>
                 </div>
@@ -202,7 +214,7 @@
                     <div class="flex items-center space-x-4 mb-4">
                         <div class="w-12 h-12 rounded-lg bg-blue-900/30 flex items-center justify-center text-blue-400 border border-blue-500/30 shrink-0">
                             <!-- Server/Network Icon -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="8" x="2" y="2" rx="2"></rect>
                                 <rect width="20" height="8" x="2" y="14" rx="2"></rect>
                                 <line x1="6" x2="6.01" y1="6" y2="6"></line>
@@ -210,11 +222,11 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="text-xl font-semibold text-slate-200">Home Cyber Lab & DNS Sinkhole</h3>
+                            <h3 class="text-xl font-semibold text-slate-200">Home Cyber Lab &amp; DNS Sinkhole</h3>
                             <p class="text-sm text-blue-400">Personal Project</p>
                         </div>
                     </div>
-                    
+
                     <ul class="text-slate-400 text-sm leading-relaxed mb-5 list-disc list-outside ml-4 space-y-2 marker:text-blue-500">
                         <li>Deployed a comprehensive home network security lab utilizing Docker containers.</li>
                         <li>Implemented a Pi-hole DNS sinkhole to intercept, analyze, and block malicious network requests.</li>
@@ -236,19 +248,19 @@
         <div id="window-contact" class="os-window hidden-window w-[90%] max-w-lg bg-slate-900/90 backdrop-blur-xl border border-slate-700 rounded-xl overflow-hidden z-10" style="top: 240px; left: 60%; transform: translateX(-50%);">
             <div class="title-bar bg-slate-800/80 px-4 py-3 flex items-center border-b border-slate-700 select-none">
                 <div class="flex space-x-2 absolute">
-                    <button class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400"></button>
-                    <button class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400"></button>
-                    <button class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400"></button>
+                    <button type="button" class="close-btn w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors" aria-label="Close window"></button>
+                    <button type="button" class="min-btn w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors" aria-label="Minimize window"></button>
+                    <button type="button" class="max-btn w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors" aria-label="Maximize window"></button>
                 </div>
-                <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide">Contact & Resume</div>
+                <div class="mx-auto text-xs text-slate-400 font-medium tracking-wide">Contact &amp; Resume</div>
             </div>
             <div class="window-content p-5 sm:p-8 max-h-[60vh] overflow-y-auto space-y-4">
-                
+
                 <!-- Resume Card -->
-                <a href="/Document/Dang-NguyenResume.pdf" target="_blank" class="bg-slate-800/40 rounded-xl border border-slate-700 p-6 hover:border-blue-500/50 hover:bg-slate-800/60 transition-all duration-300 group shadow-lg flex items-center space-x-4 cursor-pointer block">
+                <a href="Document/Dang-NguyenResume.pdf" target="_blank" rel="noopener noreferrer" class="bg-slate-800/40 rounded-xl border border-slate-700 p-6 hover:border-blue-500/50 hover:bg-slate-800/60 transition-all duration-300 group shadow-lg flex items-center space-x-4 cursor-pointer block">
                     <div class="w-12 h-12 rounded-lg bg-blue-900/30 flex items-center justify-center text-blue-400 border border-blue-500/30 shrink-0 group-hover:scale-110 transition-transform">
                         <!-- Document Icon -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                             <polyline points="14 2 14 8 20 8"></polyline>
                             <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -265,22 +277,22 @@
                 <!-- Email, LinkedIn, and GitHub -->
                 <div class="grid grid-cols-3 gap-3 pt-2">
                     <a href="mailto:nathannguyen211@gmail.com" class="bg-slate-800/40 rounded-xl border border-slate-700 p-3 sm:p-4 hover:border-blue-500/50 transition-colors flex flex-col items-center justify-center text-center group">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors" aria-hidden="true">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
                         <span class="text-xs sm:text-sm font-medium text-slate-300 group-hover:text-blue-400 transition-colors">Email</span>
                     </a>
-                    <a href="https://linkedin.com/in/dangminhnguyen2110" target="_blank" class="bg-slate-800/40 rounded-xl border border-slate-700 p-3 sm:p-4 hover:border-blue-500/50 transition-colors flex flex-col items-center justify-center text-center group">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors">
+                    <a href="https://linkedin.com/in/dangminhnguyen2110" target="_blank" rel="noopener noreferrer" class="bg-slate-800/40 rounded-xl border border-slate-700 p-3 sm:p-4 hover:border-blue-500/50 transition-colors flex flex-col items-center justify-center text-center group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors" aria-hidden="true">
                             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                             <rect x="2" y="9" width="4" height="12"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
                         <span class="text-xs sm:text-sm font-medium text-slate-300 group-hover:text-blue-400 transition-colors">LinkedIn</span>
                     </a>
-                    <a href="https://github.com/NathanNguyen21" target="_blank" class="bg-slate-800/40 rounded-xl border border-slate-700 p-3 sm:p-4 hover:border-blue-500/50 transition-colors flex flex-col items-center justify-center text-center group">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors">
+                    <a href="https://github.com/NathanNguyen21" target="_blank" rel="noopener noreferrer" class="bg-slate-800/40 rounded-xl border border-slate-700 p-3 sm:p-4 hover:border-blue-500/50 transition-colors flex flex-col items-center justify-center text-center group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-blue-400 mb-2 transition-colors" aria-hidden="true">
                             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                         </svg>
                         <span class="text-xs sm:text-sm font-medium text-slate-300 group-hover:text-blue-400 transition-colors">GitHub</span>
@@ -297,20 +309,43 @@
         document.addEventListener('DOMContentLoaded', () => {
             let highestZ = 100;
             const navLinks = document.querySelectorAll('.nav-link');
-            
-            // Open window function
-            function openWindow(id, linkElement) {
+            const windows = Array.from(document.querySelectorAll('.os-window'));
+
+            function setActiveNav(winId) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active-nav', link.getAttribute('data-window') === winId);
+                });
+            }
+
+            function getTopVisibleWindow() {
+                const visible = windows.filter(w => !w.classList.contains('hidden-window'));
+                if (visible.length === 0) return null;
+                return visible.reduce((top, cur) => {
+                    const topZ = parseInt(top.style.zIndex || '0', 10);
+                    const curZ = parseInt(cur.style.zIndex || '0', 10);
+                    return curZ > topZ ? cur : top;
+                });
+            }
+
+            function focusWindow(win) {
+                if (!win) return;
+                win.style.zIndex = ++highestZ;
+                setActiveNav(win.id);
+            }
+
+            function openWindow(id) {
                 const win = document.getElementById(id);
-                if (win) {
-                    win.classList.remove('hidden-window');
-                    win.style.zIndex = ++highestZ;
-                    
-                    // Update navigation highlighting
-                    if (linkElement) {
-                        navLinks.forEach(l => l.classList.remove('active-nav'));
-                        linkElement.classList.add('active-nav');
-                    }
-                }
+                if (!win) return;
+                win.classList.remove('hidden-window');
+                focusWindow(win);
+            }
+
+            function hideWindow(win) {
+                if (!win) return;
+                win.classList.add('hidden-window');
+                win.classList.remove('maximized-window');
+                const nextTop = getTopVisibleWindow();
+                setActiveNav(nextTop ? nextTop.id : null);
             }
 
             // Bind Navigation Links
@@ -318,66 +353,71 @@
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
                     const targetId = link.getAttribute('data-window');
-                    openWindow(targetId, link);
+                    openWindow(targetId);
                 });
             });
 
-            // Bind Window Close Buttons (Red Circle)
-            document.querySelectorAll('.close-btn').forEach(btn => {
+            // Bind Window Control Buttons (Close, Minimize, Maximize)
+            document.querySelectorAll('.close-btn, .min-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Prevent drag initialization
+                    e.stopPropagation();
+                    hideWindow(e.target.closest('.os-window'));
+                });
+            });
+
+            document.querySelectorAll('.max-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (window.innerWidth <= 640) return;
                     const win = e.target.closest('.os-window');
-                    win.classList.add('hidden-window');
+                    if (win) {
+                        win.classList.toggle('maximized-window');
+                        focusWindow(win);
+                    }
                 });
             });
 
-            // Make windows active (bring to front) on click anywhere inside them
-            document.querySelectorAll('.os-window').forEach(win => {
-                win.addEventListener('mousedown', () => {
-                    win.style.zIndex = ++highestZ;
-                    
-                    // Update navigation highlighting to match the focused window
-                    const winId = win.id;
-                    navLinks.forEach(link => {
-                        link.classList.remove('active-nav');
-                        if (link.getAttribute('data-window') === winId) {
-                            link.classList.add('active-nav');
-                        }
-                    });
-                });
+            // Make windows active (bring to front) on pointer/touch interaction
+            windows.forEach(win => {
+                const onFocus = () => focusWindow(win);
+                win.addEventListener('mousedown', onFocus);
+                win.addEventListener('touchstart', onFocus, { passive: true });
             });
 
-            // Dragging Logic
+            // Escape closes the topmost visible window
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    hideWindow(getTopVisibleWindow());
+                }
+            });
+
+            // Dragging Logic with viewport clamping
             document.querySelectorAll('.title-bar').forEach(bar => {
                 let isDragging = false;
                 let startX, startY, initialLeft, initialTop;
 
                 const dragStart = (e) => {
-                    // Disable dragging on small mobile screens
-                    if (window.innerWidth <= 640) return;
-                    // Ignore clicks on buttons
-                    if(e.target.tagName.toLowerCase() === 'button') return;
+                    const win = bar.closest('.os-window');
+                    if (!win || window.innerWidth <= 640 || win.classList.contains('maximized-window')) return;
+                    if (e.target.closest('button')) return;
+                    if (e.type === 'touchstart' && (!e.touches || e.touches.length === 0)) return;
 
                     isDragging = true;
-                    const win = bar.closest('.os-window');
-                    win.style.zIndex = ++highestZ;
-                    
+                    focusWindow(win);
+
                     // Standardize position (remove CSS transform centering so it drags smoothly)
-                    if (win.style.transform.includes('translateX')) {
+                    if (win.style.transform && win.style.transform.includes('translateX')) {
                         const rect = win.getBoundingClientRect();
                         win.style.transform = 'none';
-                        win.style.left = rect.left + 'px';
-                        win.style.top = rect.top + 'px';
+                        win.style.left = `${rect.left}px`;
+                        win.style.top = `${rect.top}px`;
                     }
 
-                    // Touch vs Mouse support
-                    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-                    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-
-                    startX = clientX;
-                    startY = clientY;
-                    initialLeft = parseInt(window.getComputedStyle(win).left, 10);
-                    initialTop = parseInt(window.getComputedStyle(win).top, 10);
+                    const point = e.type.includes('touch') ? e.touches[0] : e;
+                    startX = point.clientX;
+                    startY = point.clientY;
+                    initialLeft = parseFloat(window.getComputedStyle(win).left) || 0;
+                    initialTop = parseFloat(window.getComputedStyle(win).top) || 0;
 
                     document.addEventListener('mousemove', dragMove);
                     document.addEventListener('mouseup', dragEnd);
@@ -387,17 +427,25 @@
 
                 const dragMove = (e) => {
                     if (!isDragging) return;
-                    if (e.type.includes('touch')) e.preventDefault(); // Prevent scrolling while dragging
+                    if (e.type.includes('touch')) {
+                        if (!e.touches || e.touches.length === 0) return;
+                        e.preventDefault();
+                    }
 
-                    const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
-                    const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-
-                    const dx = clientX - startX;
-                    const dy = clientY - startY;
-                    
+                    const point = e.type.includes('touch') ? e.touches[0] : e;
                     const win = bar.closest('.os-window');
-                    win.style.left = `${initialLeft + dx}px`;
-                    win.style.top = `${initialTop + dy}px`;
+                    const rect = win.getBoundingClientRect();
+
+                    const minLeft = -(rect.width - 120);
+                    const maxLeft = window.innerWidth - 120;
+                    const minTop = 84;
+                    const maxTop = window.innerHeight - 60;
+
+                    const nextLeft = Math.min(maxLeft, Math.max(minLeft, initialLeft + (point.clientX - startX)));
+                    const nextTop = Math.min(maxTop, Math.max(minTop, initialTop + (point.clientY - startY)));
+
+                    win.style.left = `${nextLeft}px`;
+                    win.style.top = `${nextTop}px`;
                 };
 
                 const dragEnd = () => {
@@ -413,8 +461,7 @@
             });
 
             // Initialize by opening the About Me window
-            const defaultLink = document.querySelector('[data-window="window-about"]');
-            openWindow('window-about', defaultLink);
+            openWindow('window-about');
         });
     </script>
 </body>

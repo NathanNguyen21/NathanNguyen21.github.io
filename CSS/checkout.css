@@ -1,13 +1,6 @@
-body {
-  background: #F3EAFC;
-  font-family: 'Public Sans', sans-serif;
-  margin: 0;
-  padding: 0;
-}
-
 .checkout-container {
   max-width: 700px;
-  margin: 60px auto;
+  margin: 48px auto;
   background: white;
   padding: 40px 50px;
   border-radius: 10px;
@@ -43,20 +36,29 @@ body {
   font-family: 'Public Sans', sans-serif;
 }
 
+.input-field:focus {
+  outline: 2px solid #5A4679;
+  outline-offset: 1px;
+}
+
 .summary-line {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   padding: 10px 0;
   font-size: 18px;
 }
 
 .total {
   font-weight: 700;
+  border-top: 1px solid #eee;
+  margin-top: 8px;
+  padding-top: 14px;
 }
 
 .checkout-btn {
   width: 100%;
-  height: 70px;
+  height: 64px;
   background: white;
   border: 1px solid #1E1E1E;
   border-radius: 4px;
@@ -68,30 +70,38 @@ body {
   transition: all 0.3s ease;
 }
 
-.checkout-btn:hover {
+.checkout-btn:hover:not(:disabled) {
   background: #1E1E1E;
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.checkout-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .success-message {
   text-align: center;
-  color: #4CAF50;
-  font-size: 20px;
+  color: #2e7d32;
+  font-size: 18px;
   margin-top: 20px;
   display: none;
   font-weight: 600;
 }
 
 .error-msg {
-  color: red;
+  color: #c62828;
   font-size: 14px;
-  margin-top: -8px;
+  margin-top: -6px;
   margin-bottom: 12px;
   text-align: left;
 }
 
-
-
-
+@media (max-width: 768px) {
+  .checkout-container {
+    margin: 24px 16px;
+    padding: 28px 20px;
+  }
+}

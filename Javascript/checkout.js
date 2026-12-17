@@ -1,63 +1,91 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const cart = JSON.parse(localStorage.getItem("fioriCart")) || [];
   const summaryContainer = document.getElementById("checkout-summary");
   const subtotalAmount = document.getElementById("subtotal-amount");
   const totalAmount = document.getElementById("total-amount");
   const shippingEl = document.getElementById("shipping-amount");
+  const taxEl = document.getElementById("tax-amount");
   const successMessage = document.getElementById("success-message");
   const placeBtn = document.getElementById("place-order-btn");
 
   const SHIPPING_RATE = 7.99;
   const FREE_SHIPPING_THRESHOLD = 44.99;
+  const TAX_RATE = 0.08875;
 
   let currentSubtotal = 0;
   let currentShipping = 0;
+  let currentTax = 0;
 
-
-//render cart info
-function renderCart() {
-  let subtotal = 0;
-  summaryContainer.innerHTML = "";
-
-  if (cart.length === 0) {
-    summaryContainer.innerHTML = `<p>Your cart is empty.</p>`;
-  } else {
-    cart.forEach(item => {
-      const price = typeof item.price === "string"
-        ? parseFloat(item.price.replace(/[^0-9.-]+/g, "")) || 0
-        : Number(item.price) || 0;
-      const qty = item.quantity || 1;
-      const lineTotal = price * qty;
-      subtotal += lineTotal;
-
-      const div = document.createElement("div");
-      div.classList.add("summary-line");
-      div.innerHTML = `<span>${item.name} × ${qty}</span><span>$${lineTotal.toFixed(2)}</span>`;
-      summaryContainer.appendChild(div);
-    });
+  function getCartItems() {
+    const utils = window.FioriUtils;
+    const raw = localStorage.getItem("fioriCart");
+    const parsed = utils ? utils.safeJsonParse(raw, []) : [];
+    return Array.isArray(parsed) ? parsed : [];
   }
 
-  //shipping
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_RATE;
-  currentSubtotal = subtotal;
-  currentShipping = shipping;
+  function parsePrice(value) {
+    if (window.FioriUtils) return window.FioriUtils.parsePrice(value);
+    return typeof value === "string"
+      ? parseFloat(value.replace(/[^0-9.-]+/g, "")) || 0
+      : Number(value) || 0;
+  }
 
-  //tax
-  const TAX_RATE = 0.08875; 
-  const tax = subtotal * TAX_RATE;
+  // Render cart info safely and keep in sync with sidebar edits
+  function renderCart() {
+    const items = getCartItems();
+    let subtotal = 0;
+    summaryContainer.textContent = "";
 
-  //update elements
-  subtotalAmount.textContent = `$${subtotal.toFixed(2)}`;
-  shippingEl.textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+    if (items.length === 0) {
+      const p = document.createElement("p");
+      p.textContent = "Your cart is empty.";
+      summaryContainer.appendChild(p);
+    } else {
+      const fragment = document.createDocumentFragment();
+      items.forEach((item) => {
+        const price = parsePrice(item.price);
+        const qty = Math.max(1, parseInt(item.quantity, 10) || 1);
+        const lineTotal = price * qty;
+        subtotal += lineTotal;
 
-  const taxEl = document.getElementById("tax-amount");
-  if (taxEl) taxEl.textContent = `$${tax.toFixed(2)}`;
+        const div = document.createElement("div");
+        div.className = "summary-line";
 
-  totalAmount.textContent = `$${(subtotal + shipping + tax).toFixed(2)}`;
-}
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = `${item.name} × ${qty}`;
 
-renderCart();
-  // show inline errors
+        const priceSpan = document.createElement("span");
+        priceSpan.textContent = `$${lineTotal.toFixed(2)}`;
+
+        div.append(labelSpan, priceSpan);
+        fragment.appendChild(div);
+      });
+      summaryContainer.appendChild(fragment);
+    }
+
+    // Shipping is $0 when cart is empty or qualifies for free delivery
+    const shipping =
+      subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_RATE;
+    const tax = subtotal * TAX_RATE;
+
+    currentSubtotal = subtotal;
+    currentShipping = shipping;
+    currentTax = tax;
+
+    subtotalAmount.textContent = `$${subtotal.toFixed(2)}`;
+    if (subtotal === 0) {
+      shippingEl.textContent = "$0.00";
+    } else {
+      shippingEl.textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+    }
+
+    if (taxEl) taxEl.textContent = `$${tax.toFixed(2)}`;
+    totalAmount.textContent = `$${(subtotal + shipping + tax).toFixed(2)}`;
+  }
+
+  renderCart();
+  window.addEventListener("fioriCartUpdated", renderCart);
+
+  // Show inline errors
   function showError(el, msg) {
     const err = document.createElement("p");
     err.className = "error-msg";
@@ -65,30 +93,88 @@ renderCart();
     el.insertAdjacentElement("afterend", err);
   }
 
-  //validate all fields
+  function isValidExpiry(value) {
+    const match = value.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!match) return false;
+    const expMonth = parseInt(match[1], 10);
+    const expYear = 2000 + parseInt(match[2], 10);
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+    return expYear > currentYear || (expYear === currentYear && expMonth >= currentMonth);
+  }
+
+  // Validate all fields
   function validateFields() {
     let valid = true;
-
-    //remove previous errors
-    document.querySelectorAll(".error-msg").forEach(e => e.remove());
+    document.querySelectorAll(".error-msg").forEach((e) => e.remove());
 
     const fields = [
-      { el: document.getElementById("full-name"), regex: /^[A-Za-z]{2,}(\s[A-Za-z]{2,})+$/, msg: "Enter a valid full name" },
-      { el: document.getElementById("email"), regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, msg: "Enter a valid email" },
-      { el: document.getElementById("phone"), regex: /^\d{10,15}$/, msg: "Enter a valid phone number" },
-      { el: document.getElementById("street"), regex: /^\d+\s[A-Za-z]{2,}(\s[A-Za-z]+)*\s?(St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Ln|Lane|Dr|Drive|Ct|Court)\.?$/i
-, msg: "Enter a valid street address" },
-      { el: document.getElementById("city"), regex: /^.{2,}$/, msg: "Enter a valid city" },
-      { el: document.getElementById("state"), regex: /^.{2,}$/, msg: "Enter a valid state" },
-      { el: document.getElementById("postal"), regex: /^\d{5}$/, msg: "Enter a valid 5-digit postal code" },
-      { el: document.getElementById("country"), regex: /^.{2,}$/, msg: "Enter a valid country" },
-      { el: document.getElementById("card-name"), regex: /^[A-Za-z]{2,}(\s[A-Za-z]{2,})+$/, msg: "Enter a valid cardholder name" },
-      { el: document.getElementById("card-number"), regex: /^\d{16}$/, msg: "Enter a valid 16-digit card number", clean: true },
-      { el: document.getElementById("expiry"), regex: /^(0[1-9]|1[0-2])\/\d{2}$/, msg: "Enter expiration date MM/YY" },
-      { el: document.getElementById("cvv"), regex: /^\d{3,4}$/, msg: "Enter a valid CVV" }
+      {
+        el: document.getElementById("full-name"),
+        validate: (v) => /^[\p{L}][\p{L}'’.-]*(\s+[\p{L}][\p{L}'’.-]*)+$/u.test(v),
+        msg: "Enter your first and last name"
+      },
+      {
+        el: document.getElementById("email"),
+        validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        msg: "Enter a valid email"
+      },
+      {
+        el: document.getElementById("phone"),
+        clean: (v) => v.replace(/[\s().+-]/g, ""),
+        validate: (v) => /^\d{10,15}$/.test(v),
+        msg: "Enter a valid phone number (10-15 digits)"
+      },
+      {
+        el: document.getElementById("street"),
+        validate: (v) => /^\d+\s+.{2,}$/.test(v),
+        msg: "Enter a valid street address (e.g., 123 Main St)"
+      },
+      {
+        el: document.getElementById("city"),
+        validate: (v) => v.length >= 2,
+        msg: "Enter a valid city"
+      },
+      {
+        el: document.getElementById("state"),
+        validate: (v) => v.length >= 2,
+        msg: "Enter a valid state or province"
+      },
+      {
+        el: document.getElementById("postal"),
+        validate: (v) => /^[A-Za-z0-9\s-]{3,10}$/.test(v),
+        msg: "Enter a valid postal code"
+      },
+      {
+        el: document.getElementById("country"),
+        validate: (v) => v.length >= 2,
+        msg: "Enter a valid country"
+      },
+      {
+        el: document.getElementById("card-name"),
+        validate: (v) => /^[\p{L}][\p{L}'’.-]*(\s+[\p{L}][\p{L}'’.-]*)+$/u.test(v),
+        msg: "Enter a valid cardholder name"
+      },
+      {
+        el: document.getElementById("card-number"),
+        clean: (v) => v.replace(/[\s-]+/g, ""),
+        validate: (v) => /^\d{13,19}$/.test(v),
+        msg: "Enter a valid card number"
+      },
+      {
+        el: document.getElementById("expiry"),
+        validate: isValidExpiry,
+        msg: "Enter a valid, non-expired date (MM/YY)"
+      },
+      {
+        el: document.getElementById("cvv"),
+        validate: (v) => /^\d{3,4}$/.test(v),
+        msg: "Enter a valid 3 or 4-digit CVV"
+      }
     ];
 
-    fields.forEach(f => {
+    fields.forEach((f) => {
       if (!f.el) return;
       let value = f.el.value.trim();
       if (!value) {
@@ -96,8 +182,8 @@ renderCart();
         valid = false;
         return;
       }
-      if (f.clean) value = value.replace(/\s+/g, "");
-      if (!f.regex.test(value)) {
+      if (f.clean) value = f.clean(value);
+      if (!f.validate(value)) {
         showError(f.el, f.msg);
         valid = false;
       }
@@ -106,62 +192,79 @@ renderCart();
     return valid;
   }
 
-  //place order
-  placeBtn.addEventListener("click", e => {
+  // Place order
+  placeBtn.addEventListener("click", async (e) => {
     e.preventDefault();
-    e.stopImmediatePropagation(); //stop other scripts
+    e.stopImmediatePropagation();
 
-    //hide previous success
     successMessage.style.display = "none";
 
-    //validate all fields
-    if (!validateFields()) return; //stop if invalid
+    if (!validateFields()) return;
 
-    //check user login
-    const user = JSON.parse(localStorage.getItem("fioriUser"));
-    if (!user) {
+    const user = window.FioriUtils ? window.FioriUtils.getStoredUser() : null;
+    if (!user || !user.customerId) {
       const err = document.createElement("p");
       err.className = "error-msg";
-      err.textContent = "Please log in to place an order.";
+      err.textContent = "Please sign in to place an order.";
       placeBtn.insertAdjacentElement("beforebegin", err);
       return;
     }
 
-    // check cart
-    if (cart.length === 0) {
-      alert("Your cart is empty");
+    const items = getCartItems();
+    if (items.length === 0) {
+      const err = document.createElement("p");
+      err.className = "error-msg";
+      err.textContent = "Your cart is empty. Add items before checking out.";
+      placeBtn.insertAdjacentElement("beforebegin", err);
       return;
     }
 
-    // NEW: Send Order to Server
+    const grandTotal = Number((currentSubtotal + currentShipping + currentTax).toFixed(2));
     const orderData = {
-      customerId: user.customerId, // Ensure user object has customerId from login
-      items: cart,
-      total: currentSubtotal + currentShipping
+      customerId: user.customerId,
+      items,
+      total: grandTotal
     };
 
-    fetch('http://192.168.1.7:3000/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderData)
-    })
-    .then(response => {
-      if (response.ok) {
-        // Clear Cart
-        localStorage.removeItem("fioriCart");
+    placeBtn.disabled = true;
+    placeBtn.textContent = "Placing Order...";
+
+    try {
+      const result = await window.FioriAPI.createOrder(orderData);
+
+      if (result.ok) {
+        if (window.cart && typeof window.cart.clearCart === "function") {
+          window.cart.clearCart();
+        } else {
+          localStorage.removeItem("fioriCart");
+        }
+        renderCart();
+        successMessage.textContent = result.offline
+          ? "Order Placed Successfully! (Offline Demo Mode)"
+          : "Order Placed Successfully!";
         successMessage.style.display = "block";
         setTimeout(() => {
-           window.location.href = "flower_homepage.html";
-        }, 2000);
+          window.location.href = "account.html";
+        }, 1800);
       } else {
-        alert("Failed to place order. Server error.");
+        const err = document.createElement("p");
+        err.className = "error-msg";
+        err.textContent = result.error || "Failed to place order. Please try again.";
+        placeBtn.insertAdjacentElement("beforebegin", err);
       }
-    })
-    .catch(err => console.error("Checkout Error:", err));
-
+    } catch (error) {
+      console.error("Checkout Error:", error);
+      const err = document.createElement("p");
+      err.className = "error-msg";
+      err.textContent = "An unexpected error occurred while placing your order.";
+      placeBtn.insertAdjacentElement("beforebegin", err);
+    } finally {
+      placeBtn.disabled = false;
+      placeBtn.textContent = "Place Order";
+    }
   });
 
-  document.addEventListener("input", e => {
+  document.addEventListener("input", (e) => {
     if (e.target.classList.contains("input-field")) {
       const next = e.target.nextElementSibling;
       if (next && next.classList.contains("error-msg")) next.remove();

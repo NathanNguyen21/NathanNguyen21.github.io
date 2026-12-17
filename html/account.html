@@ -1,224 +1,319 @@
 <!DOCTYPE html>
-<!--account.html-->
+<!-- account.html -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Account - Fiori</title>
 
-  <!--fonts-->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Public+Sans:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rosarivo:ital@0;1&family=Public+Sans:wght@300;400;500;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
-  <!--styles-->
-  <link rel="stylesheet" href="../CSS/catalogue.css">
-  <link rel="stylesheet" href="../CSS/cart.css">
+  <!-- Styles -->
+  <link rel="stylesheet" href="../CSS/shared.css">
   <link rel="stylesheet" href="../CSS/checkout.css">
-
-  <!--scripts-->
-  <script src="../Javascript/cart.js"></script>
-  <script src="../Javascript/search.js"></script>
-</head>
+  <link rel="stylesheet" href="../CSS/cart.css">
 
   <style>
-    .account-info { margin-bottom: 20px; }
+    .account-info { margin-bottom: 24px; }
     .account-info h2 { margin-bottom: 10px; font-size: 22px; }
-    .account-info p { margin: 5px 0; font-size: 16px; }
-    .edit-btn, .save-btn { margin-top: 10px; cursor: pointer; font-weight: 600; }
-    .input-field { margin-bottom: 10px; }
-    .orders { margin-bottom: 30px; }
-    .order { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
-    .order h4 { margin: 0 0 5px; }
-    .order-item { display: flex; justify-content: space-between; }
-    .checkout-btn { width: 350px; height: 50px; padding: 4px 8px; font-size: 12px; border-radius: 4px; }
-    .edit-btn { width: 100px; height: 50px; padding: 4px 8px; font-size: 12px; border-radius: 4px; }
+    .account-info p { margin: 6px 0; font-size: 16px; }
+    .account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
     .account-btn {
-        width: 150px;
-        height: 40px;
-        padding: 5px 10px;
-        font-size: 14px;
-        border-radius: 6px;
-}
+      width: auto;
+      min-width: 140px;
+      height: 44px;
+      padding: 8px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .account-btn-secondary {
+      background: #f5f5f5;
+      color: #292D32;
+    }
+    .orders { margin-bottom: 30px; }
+    .orders h2 { margin-bottom: 14px; font-size: 22px; }
+    .order-card {
+      border: 1px solid #ddd;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .order-id { font-weight: 700; font-size: 16px; }
+    .order-meta { color: #666; font-size: 14px; }
+    .order-items { font-size: 14px; color: #444; margin-bottom: 10px; line-height: 1.5; }
+    .order-total { text-align: right; font-size: 18px; font-weight: 700; color: #1E1E1E; }
   </style>
+
+  <!-- Scripts -->
+  <script src="../Javascript/products.js" defer></script>
+  <script src="../Javascript/api.js" defer></script>
+  <script src="../Javascript/cart.js" defer></script>
+  <script src="../Javascript/search.js" defer></script>
+  <script src="../Javascript/main.js" defer></script>
 </head>
 
 <body>
-        <!--top banner-->
-  <div class="top-banner"> Free Same Day Delivery for Orders Over $44.99. *Exclusions Apply.</div>
+  <!-- Top Banner -->
+  <div class="top-banner">Free Same Day Delivery for Orders Over $44.99. *Exclusions Apply.</div>
 
-  <!--header-->
-  <div class="header">
+  <!-- Header -->
+  <header class="header">
     <div class="header-content">
-      <div class="logo" onclick="location.href='@html/flower_homepage.html'" style="cursor: pointer;">Fiori</div>
-      <div class="nav-buttons">
-        <button class="nav-button" onclick="navigateTo('best-sellers')">Best Sellers</button>
-        <button class="nav-button" onclick="navigateTo('occasion')">Occasion</button>
-        <button class="nav-button" onclick="navigateTo('seasonal')">Seasonal</button>
-        <button class="nav-button" onclick="navigateTo('diy')">DIY Bouquets</button>
-        <button class="nav-button" onclick="navigateTo('ai')">Build With AI</button>
-        <button class="nav-button" onclick="location.href='catalogue.html'">Full Catalog</button>
-      </div>
+      <div class="logo" onclick="location.href='flower_homepage.html'">Fiori</div>
+      <nav class="nav-buttons" aria-label="Primary">
+        <button type="button" class="nav-button" onclick="navigateTo('diy')">DIY Bouquets</button>
+        <button type="button" class="nav-button" onclick="location.href='catalogue.html'">Full Catalog</button>
+      </nav>
     </div>
 
     <div class="header-icons">
-      <!--search icon-->
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+      <svg id="search-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" role="button" aria-label="Search products">
         <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
 
-      <!--account button-->
-      <div class="account-wrapper" style="display:flex; align-items:center; cursor:pointer;">
-        <svg class="icon" id="account-button" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"
-          width="30" height="30">
+      <div class="account-wrapper" role="button" aria-label="Account">
+        <svg class="icon" id="account-button" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" width="30" height="30">
           <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
         </svg>
-        <span id="account-text" style="margin-left:5px; font-size:14px; color:white;"></span>
+        <span id="account-text"></span>
       </div>
 
-      <!--cart icon-->
-      <div class="cart-icon-wrapper" onclick="openCart()" style="cursor: pointer;">
+      <div class="cart-icon-wrapper" onclick="openCart()" role="button" aria-label="Open cart">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-          <path
-            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
         </svg>
         <span id="cart-badge">0</span>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="checkout-container">
+  <main class="checkout-container">
     <h1 class="checkout-title">My Account</h1>
 
     <section class="account-info">
       <h2>Account Information</h2>
-      <p><strong>Name:</strong> <span id="display-name"></span></p>
-      <p><strong>Email:</strong> <span id="display-email"></span></p>
+      <p><strong>Name:</strong> <span id="display-name">-</span></p>
+      <p><strong>Email:</strong> <span id="display-email">-</span></p>
     </section>
 
     <section class="account-info">
       <h2>Address</h2>
       <div id="address-display">
-        <p><strong>Street:</strong> <span id="display-street"></span></p>
-        <p><strong>City:</strong> <span id="display-city"></span></p>
-        <p><strong>State / Province:</strong> <span id="display-state"></span></p>
-        <p><strong>Postal Code:</strong> <span id="display-postal"></span></p>
-        <p><strong>Country:</strong> <span id="display-country"></span></p>
-        <button class="checkout-btn edit-btn account-btn" onclick="editAddress()">Edit Address</button>
+        <p><strong>Street:</strong> <span id="display-street">-</span></p>
+        <p><strong>City:</strong> <span id="display-city">-</span></p>
+        <p><strong>State / Province:</strong> <span id="display-state">-</span></p>
+        <p><strong>Postal Code:</strong> <span id="display-postal">-</span></p>
+        <p><strong>Country:</strong> <span id="display-country">-</span></p>
+        <div class="account-actions">
+          <button type="button" class="checkout-btn account-btn" onclick="editAddress()">Edit Address</button>
+        </div>
+      </div>
 
-      </div>
-      <div id="address-edit" style="display:none;">
-        <input type="text" id="edit-street" class="input-field" placeholder="Street Address">
-        <input type="text" id="edit-city" class="input-field" placeholder="City">
-        <input type="text" id="edit-state" class="input-field" placeholder="State / Province">
-        <input type="text" id="edit-postal" class="input-field" placeholder="Postal Code">
-        <input type="text" id="edit-country" class="input-field" placeholder="Country">
-        <button class="checkout-btn save-btn" onclick="saveAddress()">Save Address</button>
-      </div>
+      <form id="address-edit" style="display:none;" onsubmit="saveAddress(event)">
+        <input type="text" id="edit-street" class="input-field" placeholder="Street Address" required>
+        <input type="text" id="edit-city" class="input-field" placeholder="City" required>
+        <input type="text" id="edit-state" class="input-field" placeholder="State / Province" required>
+        <input type="text" id="edit-postal" class="input-field" placeholder="Postal Code" required>
+        <input type="text" id="edit-country" class="input-field" placeholder="Country" required>
+        <div class="account-actions">
+          <button type="submit" id="save-address-btn" class="checkout-btn account-btn">Save Address</button>
+          <button type="button" class="checkout-btn account-btn account-btn-secondary" onclick="cancelEditAddress()">Cancel</button>
+        </div>
+      </form>
     </section>
 
     <section class="orders">
       <h2>Previous Orders</h2>
-      <div id="orders-list"><p>No previous orders.</p></div>
+      <div id="orders-list"><p>Loading orders...</p></div>
     </section>
 
-    <button class="checkout-btn account-btn" onclick="logout()">Log Out</button>    
-  </div>
+    <button type="button" class="checkout-btn account-btn" onclick="logout()">Log Out</button>
+  </main>
 
-<script>
-  document.addEventListener("DOMContentLoaded", async () => {
-
-    // 2. Get User Data
-    const userString = localStorage.getItem("fioriUser");
-    
-    if (!userString) {
-      window.location.href = "sign_in.html";
-      return;
+  <script>
+    function renderAddress(address) {
+      const parsed = window.FioriUtils.parseAddress(address);
+      document.getElementById("display-street").textContent = parsed.street || "-";
+      document.getElementById("display-city").textContent = parsed.city || "-";
+      document.getElementById("display-state").textContent = parsed.state || "-";
+      document.getElementById("display-postal").textContent = parsed.postal || "-";
+      document.getElementById("display-country").textContent = parsed.country || "-";
     }
 
-    const user = JSON.parse(userString);
+    function editAddress() {
+      const user = window.FioriUtils.getStoredUser();
+      if (!user) return;
+      const parsed = window.FioriUtils.parseAddress(user.address);
 
-    // 3. Display Basic Info
-    document.getElementById("display-name").textContent = user.name || "No Name";
-    document.getElementById("display-email").textContent = user.email || "No Email";
+      document.getElementById("edit-street").value = parsed.street;
+      document.getElementById("edit-city").value = parsed.city;
+      document.getElementById("edit-state").value = parsed.state;
+      document.getElementById("edit-postal").value = parsed.postal;
+      document.getElementById("edit-country").value = parsed.country;
 
-    // Display Address safely
-    if (user.address) {
-      const parts = user.address.split(',').map(s => s.trim());
-      document.getElementById("display-street").textContent = parts[0] || "-";
-      document.getElementById("display-city").textContent = parts[1] || "-";
-      if (parts[2]) {
-        const stateZip = parts[2].split(' ');
-        document.getElementById("display-state").textContent = stateZip[0] || "-";
-        document.getElementById("display-postal").textContent = stateZip[1] || "-";
-      }
-      document.getElementById("display-country").textContent = parts[3] || "-";
+      document.getElementById("address-display").style.display = "none";
+      document.getElementById("address-edit").style.display = "block";
     }
 
-    // 4. Fetch Previous Orders
-    const ordersList = document.getElementById("orders-list");
-    ordersList.innerHTML = "<p>Loading orders...</p>";
-
-    if (!user.customerId) {
-      ordersList.innerHTML = "<p>No Customer ID found. Please Sign In again.</p>";
-      return;
+    function cancelEditAddress() {
+      document.getElementById("address-edit").style.display = "none";
+      document.getElementById("address-display").style.display = "block";
     }
 
-    try {
-      const response = await fetch(`http://192.168.1.7:3000/api/orders/${user.customerId}`);
-      const orders = await response.json();
+    async function saveAddress(e) {
+      if (e) e.preventDefault();
+      const user = window.FioriUtils.getStoredUser();
+      if (!user) return;
 
-      ordersList.innerHTML = ""; // Clear loading message
+      const updated = {
+        street: document.getElementById("edit-street").value.trim(),
+        city: document.getElementById("edit-city").value.trim(),
+        state: document.getElementById("edit-state").value.trim(),
+        postal: document.getElementById("edit-postal").value.trim(),
+        country: document.getElementById("edit-country").value.trim()
+      };
 
-      if (orders.length === 0) {
-        ordersList.innerHTML = "<p>No previous orders found.</p>";
+      if (!updated.street || !updated.city || !updated.state || !updated.postal || !updated.country) {
+        window.FioriUtils.showToast("Please fill in all address fields.", "error");
         return;
       }
 
-      orders.forEach(order => {
-        const orderDiv = document.createElement("div");
-        orderDiv.classList.add("order");
-        
-        // Format Date
-        const dateObj = new Date(order.date);
-        const dateStr = dateObj.toLocaleDateString();
+      const fullAddress = window.FioriUtils.formatAddressString(updated);
+      const saveBtn = document.getElementById("save-address-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
 
-        // Calculate Items Summary
-        const itemSummary = order.items.map(i => `${i.name} (x${i.quantity})`).join(", ");
+      try {
+        const result = await window.FioriAPI.updateCustomerAddress(user.customerId, fullAddress);
+        if (!result.ok) {
+          window.FioriUtils.showToast(result.error || "Could not save address.", "error");
+          return;
+        }
 
-        // === SPECIFIC LAYOUT FOR ORDER ID, DATE, TOTAL ===
-        orderDiv.innerHTML = `
-          <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 15px; background: white;">
-            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
-              <span style="font-weight: 700; font-size: 16px;">Order ID: #${order.id}</span>
-              <span style="color: #666;">Date: ${dateStr}</span>
-            </div>
-            
-            <div style="font-size: 14px; color: #444; margin-bottom: 10px;">
-              <strong>Items:</strong> ${itemSummary}
-            </div>
-
-            <div style="text-align: right; font-size: 18px; font-weight: 700; color: #1E1E1E;">
-              Total Amount: $${parseFloat(order.total).toFixed(2)}
-            </div>
-          </div>
-        `;
-        ordersList.appendChild(orderDiv);
-      });
-
-    } catch (error) {
-      console.error("Fetch Error:", error);
-      ordersList.innerHTML = `<p style="color:red;">Could not load orders. Ensure server is running.</p>`;
+        user.address = fullAddress;
+        window.FioriUtils.setStoredUser(user);
+        renderAddress(fullAddress);
+        cancelEditAddress();
+        window.FioriUtils.showToast("Address updated successfully!", "success");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Address";
+      }
     }
 
-    window.logout = function() {
-      localStorage.removeItem("fioriUser");
-      localStorage.removeItem("fioriCart");
-      window.location.href = "@html/flower_homepage.html";
-    };
-  });
-</script>
+    function logout() {
+      window.FioriUtils.clearStoredUser();
+      if (window.cart && typeof window.cart.clearCart === "function") {
+        window.cart.clearCart();
+      } else {
+        localStorage.removeItem("fioriCart");
+      }
+      window.location.href = "flower_homepage.html";
+    }
 
+    function renderOrders(orders) {
+      const ordersList = document.getElementById("orders-list");
+      ordersList.textContent = "";
 
+      if (!Array.isArray(orders) || orders.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No previous orders found.";
+        ordersList.appendChild(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      orders.forEach((order) => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        const header = document.createElement("div");
+        header.className = "order-header";
+
+        const idSpan = document.createElement("span");
+        idSpan.className = "order-id";
+        idSpan.textContent = `Order ID: #${order.id}`;
+
+        const parsedDate = order.date ? new Date(order.date) : null;
+        const dateStr =
+          parsedDate && !Number.isNaN(parsedDate.getTime())
+            ? parsedDate.toLocaleDateString()
+            : String(order.date || "-");
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "order-meta";
+        metaSpan.textContent = order.status
+          ? `Date: ${dateStr} · ${order.status}`
+          : `Date: ${dateStr}`;
+
+        header.append(idSpan, metaSpan);
+
+        const itemsDiv = document.createElement("div");
+        itemsDiv.className = "order-items";
+        const strong = document.createElement("strong");
+        strong.textContent = "Items: ";
+        const itemSummary = Array.isArray(order.items)
+          ? order.items.map((i) => `${i.name} (x${i.quantity})`).join(", ")
+          : "-";
+        itemsDiv.append(strong, document.createTextNode(itemSummary));
+
+        const totalDiv = document.createElement("div");
+        totalDiv.className = "order-total";
+        const totalNum = Number(order.total);
+        totalDiv.textContent = `Total Amount: $${Number.isFinite(totalNum) ? totalNum.toFixed(2) : "0.00"}`;
+
+        card.append(header, itemsDiv, totalDiv);
+        fragment.appendChild(card);
+      });
+
+      ordersList.appendChild(fragment);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const user = window.FioriUtils.getStoredUser();
+      if (!user) {
+        window.location.href = "sign_in.html";
+        return;
+      }
+
+      document.getElementById("display-name").textContent = user.name || "No Name";
+      document.getElementById("display-email").textContent = user.email || "No Email";
+      renderAddress(user.address);
+
+      const ordersList = document.getElementById("orders-list");
+      if (!user.customerId) {
+        ordersList.textContent = "";
+        const p = document.createElement("p");
+        p.textContent = "No Customer ID found. Please sign in again.";
+        ordersList.appendChild(p);
+        return;
+      }
+
+      const result = await window.FioriAPI.fetchOrders(user.customerId);
+      if (result.ok) {
+        renderOrders(result.orders);
+      } else {
+        ordersList.textContent = "";
+        const errP = document.createElement("p");
+        errP.className = "error-msg";
+        errP.textContent = result.error || "Could not load orders.";
+        ordersList.appendChild(errP);
+      }
+    });
+  </script>
 </body>
 </html>
